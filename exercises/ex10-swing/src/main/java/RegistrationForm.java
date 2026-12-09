@@ -5,6 +5,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
+import java.awt.BorderLayout;
+import java.awt.GridLayout;
 
 /**
  * Exercise (Chapter 4: GUIs with Swing) — matching a layout.
@@ -32,14 +34,32 @@ public class RegistrationForm {
    * @return the form's root panel
    */
   public static JPanel buildForm() {
-    JPanel panel = new JPanel(new FlowLayout());
-    panel.add(new JLabel("First name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JLabel("Last name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JButton("Submit"));
-    panel.add(new JButton("Cancel"));
-    return panel;
+      JPanel panel = new JPanel(new BorderLayout());
+
+      // Panel containing the two labelled text fields.
+      JPanel fieldsPanel = new JPanel(new GridLayout(2, 1));
+
+      JPanel firstNamePanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+      firstNamePanel.add(new JLabel("First name:"));
+      firstNamePanel.add(new JTextField(12));
+
+      JPanel lastNamePanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+      lastNamePanel.add(new JLabel("Last name:"));
+      lastNamePanel.add(new JTextField(12));
+
+      fieldsPanel.add(firstNamePanel);
+      fieldsPanel.add(lastNamePanel);
+
+      // Panel containing the centred buttons.
+      JPanel buttonsPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+      buttonsPanel.add(new JButton("Submit"));
+      buttonsPanel.add(new JButton("Cancel"));
+
+      // Add both sections to the main panel.
+      panel.add(fieldsPanel, BorderLayout.CENTER);
+      panel.add(buttonsPanel, BorderLayout.SOUTH);
+
+      return panel;
   }
 
   /** Shows the form in a window so you can compare it with the target picture. */
